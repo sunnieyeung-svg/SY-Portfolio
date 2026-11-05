@@ -1,4 +1,8 @@
-@import url("https://fonts.googleapis.com/css2?family=Sen:wght@400;500;600;700;800&display=swap");
+@font-face { font-family: "Sen"; src: url("/fonts/sen-400.ttf") format("truetype"); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: "Sen"; src: url("/fonts/sen-500.ttf") format("truetype"); font-style: normal; font-weight: 500; font-display: swap; }
+@font-face { font-family: "Sen"; src: url("/fonts/sen-600.ttf") format("truetype"); font-style: normal; font-weight: 600; font-display: swap; }
+@font-face { font-family: "Sen"; src: url("/fonts/sen-700.ttf") format("truetype"); font-style: normal; font-weight: 700; font-display: swap; }
+@font-face { font-family: "Sen"; src: url("/fonts/sen-800.ttf") format("truetype"); font-style: normal; font-weight: 800; font-display: swap; }
 
 :root {
   --background: #ffffff;
@@ -22,8 +26,6 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Sen", Arial, sans-serif;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
 }
 
 button,
@@ -238,11 +240,46 @@ input:focus-visible {
 }
 
 .bunbun-status {
-  min-height: 1.25em;
   margin: 8px 0 0;
   color: var(--muted);
   font-size: 12px;
   line-height: 1.4;
+}
+
+.bunbun-error {
+  margin: 8px 0 0;
+  color: #a32727;
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.bunbun-conversation {
+  display: grid;
+  max-height: 200px;
+  gap: 8px;
+  overflow-y: auto;
+  margin-top: 12px;
+  padding: 2px 6px 2px 2px;
+  overscroll-behavior: contain;
+}
+
+.chat-message {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.chat-you strong {
+  color: var(--foreground);
+}
+
+.chat-bunbun {
+  color: #585858;
+}
+
+.chat-bunbun strong {
+  color: #428c98;
 }
 
 .sidebar-footer {
@@ -449,4 +486,64 @@ input:focus-visible {
     scroll-behavior: auto !important;
     transition-duration: 0.01ms !important;
   }
+}
+
+/* Figma homepage frames */
+html { scroll-behavior: auto; }
+.portfolio-layout { grid-template-columns: minmax(280px, 24.6528vw) minmax(0, 1fr); }
+.sidebar { min-height: 760px; padding: 29px 13px 29px 20px; }
+.brand img { width: 193px; height: 49px; }
+.pronunciation { margin: 1px 0 0; font-size: 20px; line-height: 1.2; }
+.profile { margin-top: 37px; }
+.primary-nav { gap: 21px; margin-top: clamp(90px, 16vh, 160px); }
+.primary-nav a { font-size: 30px; font-weight: 500; }
+.primary-nav a.active, .primary-nav a:hover, .primary-nav a:focus-visible { color: var(--bunbun-blue); }
+.primary-nav a.active::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0 12px 3px -23px; border-radius: 50%; background: var(--bunbun-blue); }
+.bunbun-intro { height: 86px; }
+.bunbun-icon { position: absolute; top: 18px; left: 0; display: grid; width: 68px; height: 68px; place-items: center; border-radius: 5px; background: var(--bunbun-blue); }
+.bunbun-icon img { display: block; width: 54px; height: 46px; }
+.speech-bubble { top: 0; }
+.speech-bubble-copy { top: 10px; }
+.bunbun-form { width: 319px; height: 43px; }
+.bunbun-form input { font-size: 10px; }
+.sidebar-footer { margin-top: 44px; font-size: 14px; }
+.sidebar-footer a { display: block; width: fit-content; color: inherit; font-size: 12px; text-decoration: none; }
+.sidebar-footer a:hover { color: var(--foreground); text-decoration: underline; }
+.hero-title { width: 690px; max-width: 100%; transform: none; font-size: clamp(46px, 4.445vw, 64px); letter-spacing: 0; line-height: normal; }
+.work-section { min-height: 100svh; padding: 23px 20px 29px 19px; }
+.project-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: 20px; height: calc(100svh - 52px); min-height: 700px; }
+.project-card { position: relative; display: block; min-width: 0; overflow: hidden; padding: 40px; border-radius: 10px; background: #000; color: #fff; text-decoration: none; transition: background-color 150ms ease; }
+.project-card:hover, .project-card:focus-visible { background: #202020; }
+.project-card h2 { margin: -16px 0 0; font-size: clamp(36px, 4.445vw, 64px); font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.project-arrow { position: absolute; left: 37px; bottom: 63px; width: 43px; height: 82px; }
+.project-tags { position: absolute; right: 40px; bottom: 40px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+.project-tag { display: block; width: fit-content; padding: 4px 10px; border: 1px solid #fff; border-radius: 31px; font-size: 20px; line-height: 24px; white-space: nowrap; }
+@media (max-width: 1180px) and (min-width: 701px) {
+  .project-card { padding: 26px; }
+  .project-card h2 { font-size: clamp(28px, 3.7vw, 50px); }
+  .project-tags { right: 25px; bottom: 25px; }
+  .project-tag { font-size: 15px; line-height: 20px; }
+  .project-arrow { left: 23px; bottom: 48px; }
+  .bunbun-form { width: 100%; }
+}
+@media (max-width: 700px) {
+  .portfolio-layout { display: block; }
+  .sidebar { position: relative; height: auto; min-height: 0; padding: 22px 20px 20px; border-right: 0; border-bottom: 1px solid var(--foreground); }
+  .brand img { width: min(193px, 56vw); height: auto; }
+  .pronunciation { font-size: 16px; }
+  .profile { margin-top: 20px; }
+  .primary-nav { flex-direction: row; justify-content: space-between; gap: 12px; margin: 30px 0 0; }
+  .primary-nav a { font-size: 22px; }
+  .primary-nav a.active::before { width: 7px; height: 7px; margin: 0 5px 2px 0; }
+  .bunbun { max-width: 440px; margin-top: 24px; }
+  .bunbun-form { width: 100%; margin-top: 16px; }
+  .sidebar-footer { margin-top: 18px; }
+  .hero-title { width: 100%; font-size: clamp(27px, 7.8vw, 45px); line-height: 1.2; }
+  .work-section { min-height: 0; padding: 16px 20px 24px; }
+  .project-grid { height: auto; min-height: 0; grid-template-columns: 1fr; grid-template-rows: none; gap: 16px; }
+  .project-card { min-height: 320px; padding: 26px; }
+  .project-card h2 { font-size: clamp(36px, 9vw, 56px); }
+  .project-tags { right: 24px; bottom: 24px; }
+  .project-tag { font-size: 15px; line-height: 20px; }
+  .project-arrow { left: 23px; bottom: 48px; }
 }

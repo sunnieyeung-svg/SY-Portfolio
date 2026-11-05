@@ -1,101 +1,66 @@
 import Image from "next/image";
 import { BunbunPrompt } from "./bunbun-prompt";
+import { PortfolioNav } from "./portfolio-nav";
+
+const projects = [
+  { title: "LUSH", tags: ["ui design", "ux design", "branding"] },
+  { title: "ARTECHOUSE", tags: ["dynamic branding", "motion design"] },
+  { title: "CATNAP", tags: ["kinetic typography", "motion design"] },
+  { title: "TONY’S CHOCOLONEY", tags: ["integrated campaign", "ai assisted design"] },
+];
 
 export default function Home() {
   return (
     <>
-      <a className="skip-link" href="#main-content">
-        Skip to content
-      </a>
+      <a className="skip-link" href="#main-content">Skip to content</a>
       <div className="portfolio-layout">
         <aside className="sidebar">
           <a className="brand" href="#home" aria-label="Sunnie, home">
-            <Image
-              src="/images/logo.png"
-              alt="Sunnie"
-              width={193}
-              height={49}
-              priority
-            />
+            <Image src="/images/logo.svg" alt="Sunnie" width={193} height={49} priority />
           </a>
-
+          <p className="pronunciation">[sun·ny]</p>
           <div className="profile">
             <p className="profile-title">ui/ux &amp; brand designer</p>
             <p className="profile-location">New York, NY</p>
           </div>
-
-          <nav className="primary-nav" aria-label="Main navigation">
-            <a href="#work">work</a>
-            <a href="#about">about</a>
-            <a href="#play">play</a>
-          </nav>
-
+          <PortfolioNav />
           <BunbunPrompt />
-
           <footer className="sidebar-footer">
             <p>Get in touch</p>
-            <span>contact details coming soon</span>
+            <a href="mailto:s.yeungx@gmail.com">s.yeungx@gmail.com</a>
+            <a href="https://www.linkedin.com/in/sunnie-yeung" target="_blank" rel="noopener noreferrer">linkedin.com/in/sunnie-yeung</a>
           </footer>
         </aside>
-
         <main id="main-content" className="main-content">
           <section id="home" className="hero" aria-labelledby="hero-title">
             <h1 id="hero-title" className="hero-title">
-              <span>i believe design</span>
-              <span>should be intuitive</span>
-              <span>and funnnnnn</span>
+              i believe design<br />should be intuitive<br />and funnnnnn
             </h1>
           </section>
-
-          <section
-            id="work"
-            className="content-section"
-            aria-labelledby="work-title"
-          >
-            <div className="section-copy">
-              <p className="eyebrow">01 / selected work</p>
-              <h2 id="work-title">work</h2>
-              <p>
-                Sunnie&apos;s project pages aren&apos;t published yet. Check
-                back soon for her case studies.
-              </p>
+          <section id="work" className="work-section" aria-label="Selected work">
+            <div className="project-grid">
+              {projects.map((project) => (
+                <a className="project-card" href={`mailto:s.yeungx@gmail.com?subject=${encodeURIComponent(`I'd like to learn about ${project.title}`)}`} key={project.title} aria-label={`Ask Sunnie about ${project.title}`}>
+                  <h2>{project.title === "TONY’S CHOCOLONEY" ? <>TONY’S<br />CHOCOLONEY</> : project.title}</h2>
+                  <Image className="project-arrow" src="/images/project-arrow.svg" alt="" width={43} height={82} />
+                  <span className="project-tags">{project.tags.map((tag) => <span className="project-tag" key={tag}>{tag}</span>)}</span>
+                </a>
+              ))}
             </div>
           </section>
-
-          <section
-            id="about"
-            className="content-section"
-            aria-labelledby="about-title"
-          >
+          <section id="about" className="content-section" aria-labelledby="about-title">
             <div className="section-copy">
-              <p className="eyebrow">02 / a little about Sunnie</p>
-              <h2 id="about-title">about</h2>
-              <p>
-                Sunnie is a New York based UI/UX and brand designer studying
-                Advertising and Digital Design at FIT. She brings an empathetic
-                perspective to design, thinking about how people experience
-                and understand what she makes.
-              </p>
-              <p>
-                She is interested in UI/UX, brand design, and motion, with
-                Figma and After Effects/Jitter among the tools she wants to
-                highlight.
-              </p>
+              <p className="eyebrow">02 / about</p>
+              <h2 id="about-title">a little about me</h2>
+              <p>I&apos;m Sunnie, a New York based UI/UX and brand designer studying Advertising and Digital Design at FIT. I bring an empathetic perspective to design, thinking about how people experience and understand what I make.</p>
+              <p>I&apos;m drawn to design with personality, purpose, and a little motion.</p>
             </div>
           </section>
-
-          <section
-            id="play"
-            className="content-section"
-            aria-labelledby="play-title"
-          >
+          <section id="play" className="content-section" aria-labelledby="play-title">
             <div className="section-copy">
-              <p className="eyebrow">03 / things Sunnie likes to make</p>
-              <h2 id="play-title">play</h2>
-              <p>
-                Personality with a purpose, thoughtful digital experiences, and
-                a little motion—design should feel intuitive and fun.
-              </p>
+              <p className="eyebrow">03 / play</p>
+              <h2 id="play-title">curiosity in motion</h2>
+              <p>Experiments in motion, visual storytelling, and the ideas that make everyday experiences more fun.</p>
             </div>
           </section>
         </main>
