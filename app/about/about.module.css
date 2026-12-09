@@ -1,16 +1,18 @@
 .about {
   width: min(100%, 1440px);
   margin-inline: auto;
-  padding: clamp(60px, 10.4vw, 160px) clamp(28px, 7.5vw, 120px) 64px;
+  padding: var(--page-gutter) clamp(28px, 6vw, 96px) 64px;
 }
 .heading, .contact { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; }
 .heading { justify-content: space-between; }
+.about .heading h1 { font-size: clamp(36px, 4.5vw, 70px); letter-spacing: -.06em; }
+.intro { max-width: 34ch; color: #3e575c; font-size: clamp(19px, 2vw, 28px); font-weight: 600; line-height: 1.35; }
 .about h1, .about h2 { margin: 0; font-size: clamp(28px, 2.6vw, 40px); line-height: 1.1; letter-spacing: -.035em; }
-.resume { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 40px; padding: 8px 24px; background: #101010; color: white; font-size: 15px; text-decoration: none; }
+.resume { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: #20353b; color: white; font-size: 15px; text-decoration: none; }
 .resume:hover { background: #303030; }
 .bio { margin-top: clamp(32px, 4vw, 62px); display: grid; grid-template-columns: minmax(0, 352fr) minmax(0, 425fr); align-items: start; gap: clamp(24px, 3.5vw, 55px); }
-.portrait { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 352 / 470; object-fit: cover; background: #332b27; }
-.copy { max-width: 49ch; font-size: clamp(15px, 1vw, 17px); line-height: 1.45; }
+.portrait { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 352 / 470; object-fit: cover; border-radius: 18px; background: #332b27; }
+.copy { max-width: 49ch; font-size: clamp(15px, 1vw, 17px); line-height: 1.55; }
 .copy p { margin: 0 0 .95em; }
 .copy p:last-child { margin: 0; }
 .interests { margin-top: clamp(70px, 7vw, 110px); }
@@ -38,9 +40,9 @@
 }
 @media (max-width: 700px) {
   .about { padding: 38px 20px; }
-  .heading { align-items: flex-start; }
+  .heading { align-items: flex-start; gap: 14px; }
   .bio { grid-template-columns: 1fr; }
-  .portrait { width: min(100%, 352px); }
+  .portrait { width: min(100%, 280px); }
   .copy { font-size: 16px; }
   .interestRow { overflow-x: auto; scroll-snap-type: x mandatory; padding: 5px 4px 12px; margin-inline: -4px; }
   .interest { flex: 0 0 82%; scroll-snap-align: start; }

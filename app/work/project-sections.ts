@@ -10,7 +10,7 @@ export type ProjectOutline = {
   title: string;
   tags: string[];
   sections: ProjectSection[];
-  action: { id: string; label: string };
+  action: { id: string; label: string; sectionId?: string };
 };
 
 export const lushOutline: ProjectOutline = {
@@ -38,6 +38,7 @@ export const lushOutline: ProjectOutline = {
       links: [
         { id: "homepage", label: "Homepage" },
         { id: "mega-menu", label: "Mega Menu" },
+        { id: "product-cards", label: "Product Cards" },
         { id: "bath-bomb-lab", label: "Bath Bomb Lab" },
       ],
     },
@@ -54,7 +55,7 @@ export const lushOutline: ProjectOutline = {
       notes: [{ text: "Through this project, I learned how to balance a brand’s personality with usability. A website should not only be easy to use but also feel like an experience unique to the brand." }],
     },
   ],
-  action: { id: "prototype", label: "View prototype walkthrough" },
+  action: { id: "prototype", label: "View prototype walkthrough", sectionId: "solutions" },
 };
 
 export const films = [

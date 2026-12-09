@@ -47,7 +47,7 @@
   .sections { display: flex; flex: 1 1 auto; flex-wrap: wrap; align-content: start; gap: 0 8px; padding-block: 3px; }
   .item { display: contents; }
   .sectionLink { min-height: 33px; padding: 4px 1px; font-size: 12px; }
-  .sectionLink[aria-current] { text-decoration: underline; text-decoration-color: #64a9b3; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .sectionLink[aria-current] { color: var(--accent-ink); text-decoration: underline; text-decoration-color: #64a9b3; text-decoration-thickness: 2px; text-underline-offset: 5px; }
   .sectionLink img { position: static; margin-right: 5px; }
   .details { order: 1; flex-basis: 100%; padding-block: 8px 13px; gap: 6px; }
   .details h2 { font-size: 17px; }

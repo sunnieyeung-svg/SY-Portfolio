@@ -13,6 +13,7 @@ export default function AboutPage() {
           Download Resume
         </a>
       </header>
+      <p className={styles.intro}>I’m a New York-based designer who believes good design should be intentional, intuitive, and, most importantly, fun.</p>
       <div className={styles.bio}>
         <video className={styles.portrait} width={352} height={470} poster="/images/about/portrait.png"
           controls playsInline preload="none" aria-label="A short portrait video of Sunnie">
@@ -20,8 +21,6 @@ export default function AboutPage() {
           <a href="/media/about-portrait.mp4">Watch Sunnie’s portrait video</a>
         </video>
         <div className={styles.copy}>
-          <p>Hi, I’m Sunnie!</p>
-          <p>I’m a New York-based designer who believes good design should be intentional, intuitive, and, most importantly, fun.</p>
           <p>My design journey wasn’t exactly linear. I started out studying psychology at Binghamton, but I’ve always been drawn to art, creativity, and understanding how people think. Eventually, that led me to study Advertising &amp; Digital Design at FIT, where I could bring those interests together.</p>
           <p>Growing up in upstate New York, there wasn’t much to do, so I spent a lot of my childhood playing games with my siblings. My brother introduced me to gaming, and somehow, we all survived sharing one computer. That’s probably where my love for multiplayer experiences and collaboration comes from.</p>
           <p>As a designer, I want to make people’s lives a little easier by creating accessible, enjoyable experiences without sacrificing personality.</p>

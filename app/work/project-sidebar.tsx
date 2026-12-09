@@ -9,6 +9,7 @@ import styles from "./project-sidebar.module.css";
 export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
   const [activeId, setActiveId] = useState(outline.sections[0].id);
   const navRef = useRef<HTMLElement>(null);
+  const pendingJump = useRef(0);
 
   useEffect(() => {
     const sidebar = navRef.current?.closest("aside");
@@ -70,8 +71,21 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
     }
   }, [activeId]);
 
-  function select(event: MouseEvent<HTMLAnchorElement>, id: string) {
-    if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.altKey && !event.shiftKey) setActiveId(id);
+  useEffect(() => () => cancelAnimationFrame(pendingJump.current), []);
+
+  function jump(event: MouseEvent<HTMLAnchorElement>, anchorId: string, sectionId = anchorId) {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+    const anchor = document.getElementById(anchorId);
+    if (!anchor) return;
+
+    setActiveId(sectionId);
+    cancelAnimationFrame(pendingJump.current);
+    // Let the native link set the fragment and history first, then align to the sticky sidebar.
+    pendingJump.current = requestAnimationFrame(() => {
+      pendingJump.current = requestAnimationFrame(() => {
+        if (window.location.hash === `#${anchorId}`) anchor.scrollIntoView({ block: "start" });
+      });
+    });
   }
 
   return (
@@ -87,7 +101,7 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
 
           return (
             <div className={styles.item} key={id}>
-              <a className={styles.sectionLink} href={`#${id}`} onClick={event => select(event, id)}
+              <a className={styles.sectionLink} href={`#${id}`} onClick={event => jump(event, id)}
                 aria-current={active ? "location" : undefined} aria-expanded={active} aria-controls={detailsId}>
                 {active && <Image src="/images/project-sidebar-dot.svg" width={11} height={11} alt="" />}
                 {label}
@@ -97,7 +111,7 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
                 {notes?.map(note => <p key={note.text}>{note.label && <strong>{note.label}</strong>}{note.text}</p>)}
                 {links && (
                   <ul>
-                    {links.map(link => <li key={link.id}><a href={`#${link.id}`}>{link.label}</a></li>)}
+                    {links.map(link => <li key={link.id}><a href={`#${link.id}`} onClick={event => jump(event, link.id, id)}>{link.label}</a></li>)}
                   </ul>
                 )}
               </div>
@@ -106,7 +120,8 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
         })}
       </nav>
       <div className={styles.actions}>
-        <a href={`#${outline.action.id}`} className={styles.outlineButton}>{outline.action.label}</a>
+        <a href={`#${outline.action.id}`} className={styles.outlineButton}
+          onClick={event => jump(event, outline.action.id, outline.action.sectionId)}>{outline.action.label}</a>
         <Link href="/work" className={styles.back}>← All work</Link>
       </div>
     </>

@@ -13,6 +13,7 @@ function ProjectFilm({ file, label, poster }: { file: string; label: string; pos
   return (
     <video
       className={styles.film}
+      data-prototype={file === "prototype"}
       src={`${assets}/${file}.mp4`}
       poster={`${assets}/${poster ?? `${file}-poster.jpg`}`}
       width={1280}
@@ -40,6 +41,7 @@ export default function LushCaseStudy() {
       <header id="overview" className={styles.header}>
         <p className={styles.kicker}>Case study</p>
         <h1>Lush website redesign</h1>
+        <p className={styles.lead}>Bringing the playful experience of shopping at Lush to its website.</p>
       </header>
 
       <ProjectFilm file="overview" label="Lush website redesign overview" />
@@ -79,7 +81,7 @@ export default function LushCaseStudy() {
           <Artwork file="menu-1.png" alt="Lush mega menu showing product categories with illustrated tiles" width={1089} height={643} />
           <Artwork file="menu-2.png" alt="Second view of the redesigned Lush mega menu" width={1440} height={850} />
         </div>
-        <div className={styles.description}>
+        <div className={styles.description} id="product-cards">
           <h3>New Product Cards</h3>
           <p>The cards bring the product, its ingredients, price, and add-to-bag action into one view.</p>
         </div>
