@@ -1,0 +1,103 @@
+.sandbox h1 { margin-bottom: 14px; }
+.flowerBed { max-width: 780px; }
+.instructions { margin: 0 0 24px; color: #545454; font-size: 16px; line-height: 1.5; }
+.bed {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(6px, 1.4vw, 16px);
+  padding: clamp(10px, 2vw, 24px);
+  border-radius: 26px;
+  background: #202020;
+}
+.plot {
+  --petal: var(--bunbun-blue);
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  padding: 0;
+  aspect-ratio: 1;
+  border: 1px solid #424242;
+  border-radius: 48% 48% 12px 12px;
+  background: #292929;
+  color: #fff;
+  cursor: pointer;
+  transition: background-color 160ms ease;
+}
+.plot[data-flower="purple"] { --petal: var(--about-purple); }
+.plot[data-flower="yellow"] { --petal: var(--play-yellow); }
+.plot:not([aria-disabled="true"]):hover { background: #373737; }
+.plot[aria-disabled="true"] { cursor: default; }
+.plant { position: absolute; bottom: 13%; left: 50%; width: 58%; height: 76%; transform: translateX(-50%); pointer-events: none; }
+.seed { position: absolute; bottom: 4%; left: 50%; width: 15%; aspect-ratio: 1; border-radius: 50%; background: var(--petal); transform: translateX(-50%); }
+.stem {
+  position: absolute;
+  bottom: 8%;
+  left: calc(50% - 1px);
+  height: 51%;
+  width: 2px;
+  border-radius: 3px;
+  background: #b3d69d;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 280ms var(--motion-ease);
+}
+.stem::after {
+  position: absolute;
+  content: "";
+  bottom: 26%;
+  left: 2px;
+  width: clamp(10px, 2vw, 24px);
+  aspect-ratio: 1.8;
+  border-radius: 100% 0 100% 0;
+  background: #b3d69d;
+}
+.plot:not([data-growth="0"]) .stem { transform: scaleY(1); }
+.flower {
+  position: absolute;
+  top: 8%;
+  left: 18%;
+  width: 64%;
+  aspect-ratio: 1;
+  opacity: 0;
+  transform: scale(.22);
+  transition: opacity 180ms ease, transform 330ms var(--motion-ease);
+}
+.plot[data-growth="2"] .flower { opacity: 1; transform: scale(.42); }
+.plot[data-growth="3"] .flower { opacity: 1; transform: scale(1); }
+.flower span { position: absolute; width: 52%; height: 52%; border-radius: 55% 70% 44% 70%; background: var(--petal); }
+.flower span:nth-child(2) { right: 0; transform: rotate(90deg); }
+.flower span:nth-child(3) { bottom: 0; right: 0; transform: rotate(180deg); }
+.flower span:nth-child(4) { bottom: 0; transform: rotate(270deg); }
+.flower .center { inset: 36%; width: auto; height: auto; border-radius: 50%; background: #f7f4df; }
+.drop {
+  position: absolute;
+  top: 2%;
+  left: 75%;
+  width: 10%;
+  aspect-ratio: 1;
+  border-radius: 70% 50% 65% 50%;
+  background: #ace3ee;
+  opacity: 0;
+  animation: water-drop 450ms ease-out;
+}
+@keyframes water-drop {
+  0% { opacity: 0; transform: translate(0, -30%); }
+  24% { opacity: 1; }
+  100% { opacity: 0; transform: translate(-35%, 280%); }
+}
+.reset {
+  min-height: 44px;
+  margin-top: 16px;
+  padding-inline: 14px;
+  border: 1px solid #aaa;
+  border-radius: 999px;
+  background: white;
+  cursor: pointer;
+}
+.reset:disabled { color: #666; cursor: default; }
+
+@media (prefers-reduced-motion: reduce) {
+  .drop { animation: none; }
+  .stem, .flower, .plot { transition: none; }
+}

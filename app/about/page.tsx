@@ -15,11 +15,10 @@ export default function AboutPage() {
       </header>
       <p className={styles.intro}>I’m a New York-based designer who believes good design should be intentional, intuitive, and, most importantly, fun.</p>
       <div className={styles.bio}>
-        <video className={styles.portrait} width={352} height={470} poster="/images/about/portrait.png"
-          controls playsInline preload="none" aria-label="A short portrait video of Sunnie">
-          <source src="/media/about-portrait.mp4" type="video/mp4" />
-          <a href="/media/about-portrait.mp4">Watch Sunnie’s portrait video</a>
-        </video>
+        <picture className={styles.portrait}>
+          <source media="(prefers-reduced-motion: no-preference)" srcSet="/images/about/portrait.gif" type="image/gif" />
+          <Image src="/images/about/portrait.png" alt="Sunnie Yeung" width={352} height={470} unoptimized />
+        </picture>
         <div className={styles.copy}>
           <p>My design journey wasn’t exactly linear. I started out studying psychology at Binghamton, but I’ve always been drawn to art, creativity, and understanding how people think. Eventually, that led me to study Advertising &amp; Digital Design at FIT, where I could bring those interests together.</p>
           <p>Growing up in upstate New York, there wasn’t much to do, so I spent a lot of my childhood playing games with my siblings. My brother introduced me to gaming, and somehow, we all survived sharing one computer. That’s probably where my love for multiplayer experiences and collaboration comes from.</p>

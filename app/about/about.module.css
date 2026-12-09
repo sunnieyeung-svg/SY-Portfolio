@@ -11,7 +11,8 @@
 .resume { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 8px 20px; border-radius: 999px; background: #20353b; color: white; font-size: 15px; text-decoration: none; }
 .resume:hover { background: #303030; }
 .bio { margin-top: clamp(32px, 4vw, 62px); display: grid; grid-template-columns: minmax(0, 352fr) minmax(0, 425fr); align-items: start; gap: clamp(24px, 3.5vw, 55px); }
-.portrait { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 352 / 470; object-fit: cover; border-radius: 18px; background: #332b27; }
+.portrait { display: block; width: 100%; max-width: 420px; height: auto; aspect-ratio: 352 / 470; overflow: hidden; border-radius: 18px; background: #332b27; }
+.portrait img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .copy { max-width: 49ch; font-size: clamp(15px, 1vw, 17px); line-height: 1.55; }
 .copy p { margin: 0 0 .95em; }
 .copy p:last-child { margin: 0; }

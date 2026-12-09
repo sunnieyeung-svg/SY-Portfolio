@@ -3,7 +3,8 @@ export type ProjectSection = {
   label: string;
   title?: string;
   notes?: { label?: string; text: string }[];
-  links?: { id: string; label: string }[];
+  facts?: { label: string; text: string }[];
+  links?: { id: string; label: string; description?: string }[];
 };
 
 export type ProjectOutline = {
@@ -21,6 +22,12 @@ export const lushOutline: ProjectOutline = {
       id: "overview",
       label: "Overview",
       title: "Why redesign Lush?",
+      facts: [
+        { label: "Timeline", text: "15 weeks" },
+        { label: "Role", text: "UI/UX, art direction, interaction design" },
+        { label: "Team", text: "Sunnie Yeung" },
+        { label: "Tools", text: "Adobe CC, Figma, Jitter" },
+      ],
       notes: [
         { label: "Problem", text: "Lush’s store experience is playful and easy to explore, but its website can make finding products feel complicated." },
         { label: "Opportunity", text: "Design a website that makes product discovery clearer while expressing more of the brand’s personality." },
@@ -36,10 +43,10 @@ export const lushOutline: ProjectOutline = {
       id: "solutions",
       label: "Solutions",
       links: [
-        { id: "homepage", label: "Homepage" },
-        { id: "mega-menu", label: "Mega Menu" },
-        { id: "product-cards", label: "Product Cards" },
-        { id: "bath-bomb-lab", label: "Bath Bomb Lab" },
+        { id: "homepage", label: "Homepage", description: "Balances direct shopping with discovery through categories, benefits, and interactive experiences." },
+        { id: "mega-menu", label: "Mega Menu", description: "Organizes the catalog into clearer shopping paths and brings product imagery into the navigation." },
+        { id: "product-cards", label: "Product Cards", description: "Puts the product, ingredients, price, and add-to-bag action into one view." },
+        { id: "bath-bomb-lab", label: "Bath Bomb Lab", description: "Makes product customization interactive, inspired by the experimentation of a Lush store." },
       ],
     },
     {

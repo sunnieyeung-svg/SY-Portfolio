@@ -1,43 +1,22 @@
 import Image from "next/image";
 import Link from "next/link";
-import { films } from "./work/project-sections";
 
 const projects = [
-  {
-    slug: "lush",
-    title: "Lush website redesign",
-    description: "Bringing Lush’s playful in-store experience to online shopping.",
-    tags: ["ui design", "ux design"],
-    image: "/images/lush/homepage-poster.jpg",
-    action: "View case study",
-  },
-  ...films.map(({ slug, title, description, tags }) => ({
-    slug,
-    title,
-    description,
-    tags,
-    image: `/media/projects/${slug}.webp`,
-    action: "View project",
-  })),
+  { slug: "lush", title: "Lush", tags: ["ui design", "ux design"] },
+  { slug: "artechouse", title: "Artechouse", tags: ["dynamic branding", "motion design"] },
+  { slug: "catnap", title: "Catnap", tags: ["kinetic typography", "motion design"] },
+  { slug: "tonys-chocolonely", title: "Tony’s Chocolonely", tags: ["integrated campaign", "ai assisted design"] },
 ];
 
-export function ProjectGrid({ motionOnly = false }: { motionOnly?: boolean }) {
-  const selection = motionOnly ? projects.filter(project => project.tags.includes("motion design")) : projects;
-
+export function ProjectGrid({ featured = false }: { featured?: boolean }) {
   return (
     <div className="project-grid">
-      {selection.map(({ slug, title, description, tags, image, action }, index) => (
-        <Link href={`/work/${slug}`} key={slug} className="project-card" aria-labelledby={`project-title-${slug} project-action-${slug}`}>
-          <div className="project-cover" data-cover={slug}>
-            <Image src={image} alt="" fill loading={index < 2 ? "eager" : "lazy"} sizes="(max-width: 700px) calc(100vw - 36px), 38vw" />
-          </div>
-          <div className="project-card-copy">
-            <div className="project-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</div>
-            <h2 id={`project-title-${slug}`}>{title}</h2>
-            <p>{description}</p>
-            <span className="project-action" id={`project-action-${slug}`}>
-              {action} <span aria-hidden="true">↗</span>
-            </span>
+      {projects.map(({ slug, title, tags }) => (
+        <Link href={`/work/${slug}`} key={slug} className="project-card">
+          <h2>{title}</h2>
+          <div className="project-card-foot">
+            <Image className="project-arrow" src={featured ? "/images/featured-arrow.svg" : "/images/work-arrow.svg"} width={43} height={featured ? 68 : 78} alt="" />
+            <span className="project-tags">{tags.map(tag => <span key={tag}>{tag}</span>)}</span>
           </div>
         </Link>
       ))}

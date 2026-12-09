@@ -1,0 +1,20 @@
+.word, .anchor, .letter { display: inline-block; }
+
+@media (hover: hover) and (pointer: fine) {
+  .phrase { width: fit-content; max-width: 100%; }
+  .letter {
+    transition: transform 310ms var(--motion-ease), color 170ms ease;
+  }
+  .anchor[data-tint] .letter {
+    color: var(--letter-color);
+    transform: translate(var(--letter-x), var(--letter-y)) rotate(var(--letter-turn));
+    -webkit-text-stroke: .45px #202020;
+  }
+  .anchor[data-tint="blue"] { --letter-color: var(--bunbun-blue); }
+  .anchor[data-tint="purple"] { --letter-color: var(--about-purple); }
+  .anchor[data-tint="yellow"] { --letter-color: var(--play-yellow); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor[data-tint] .letter { transform: none; }
+}

@@ -32,7 +32,7 @@ export function BunbunPrompt() {
   useEffect(() => {
     const conversation = conversationRef.current;
     if (conversation) conversation.scrollTop = conversation.scrollHeight;
-  }, [messages]);
+  }, [messages, isSending]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -111,20 +111,40 @@ export function BunbunPrompt() {
         <span className="bunbun-icon">
           <Image src="/images/bunbun.svg" alt="" width={54} height={46} />
         </span>
-        <Image
-          src="/images/speech-bubble.svg"
-          alt=""
-          width={85}
-          height={58}
-          className="speech-bubble"
-        />
-        <span className="speech-bubble-copy" aria-hidden="true">
-          hi! ask me
-          <br />
-          anything
-        </span>
+        <span className="speech-bubble-copy" aria-hidden="true">hi! ask me anything</span>
       </button>
 
+      {messages.length > 0 && (
+        <div
+          ref={conversationRef}
+          className="bunbun-conversation"
+          role="log"
+          aria-label="Bunbun conversation"
+          aria-live="polite"
+        >
+          {messages.map((message, index) => (
+            <p
+              className={`chat-message chat-${message.role.toLowerCase()}`}
+              key={index}
+            >
+              <strong className="visually-hidden">{message.role}:</strong> {message.text}
+              {message.pages && message.pages.length > 0 && (
+                <span className={styles.links}>
+                  {message.pages.map(({ href, label }) => (
+                    <Link key={href} href={href}>{label}</Link>
+                  ))}
+                </span>
+              )}
+            </p>
+          ))}
+          {isSending && <p className="bunbun-status" role="status">bunbun is typing…</p>}
+        </div>
+      )}
+      {error && (
+        <p className="bunbun-error" role="alert">
+          {error}
+        </p>
+      )}
       <form className="bunbun-form" onSubmit={handleSubmit}>
         <label className="visually-hidden" htmlFor="bunbun-question">
           Ask Bunbun a question
@@ -157,42 +177,6 @@ export function BunbunPrompt() {
         </button>
       </form>
 
-      {messages.length > 0 && (
-        <div
-          ref={conversationRef}
-          className="bunbun-conversation"
-          role="log"
-          aria-label="Bunbun conversation"
-          aria-live="polite"
-          aria-busy={isSending}
-        >
-          {messages.map((message, index) => (
-            <p
-              className={`chat-message chat-${message.role.toLowerCase()}`}
-              key={index}
-            >
-              <strong>{message.role}:</strong> {message.text}
-              {message.pages && message.pages.length > 0 && (
-                <span className={styles.links}>
-                  {message.pages.map(({ href, label }) => (
-                    <Link key={href} href={href}>{label}</Link>
-                  ))}
-                </span>
-              )}
-            </p>
-          ))}
-        </div>
-      )}
-      {isSending && (
-        <p className="bunbun-status" role="status">
-          Bunbun is thinking...
-        </p>
-      )}
-      {error && (
-        <p className="bunbun-error" role="alert">
-          {error}
-        </p>
-      )}
     </section>
   );
 }

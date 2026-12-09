@@ -1,10 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useRef, useState, type MouseEvent } from "react";
 import type { ProjectOutline } from "./project-sections";
 import styles from "./project-sidebar.module.css";
+import { ProjectSectionCopy } from "./project-section-copy";
 
 export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
   const [activeId, setActiveId] = useState(outline.sections[0].id);
@@ -16,10 +16,12 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
     const main = document.getElementById("main-content");
     if (!main || !sidebar) return;
     let frame = 0;
+    let lastMobileSection: string | undefined;
 
     function update() {
       const sidebarBottom = sidebar?.getBoundingClientRect().bottom ?? 0;
-      const readingLine = window.matchMedia("(max-width: 700px)").matches
+      const mobile = window.matchMedia("(max-width: 700px)").matches;
+      const readingLine = mobile
         ? Math.max(60, sidebarBottom + 60)
         : Math.min(window.innerHeight * 0.28, 220);
 
@@ -33,7 +35,14 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
       const last = outline.sections.at(-1);
       const lastInView = last && (document.getElementById(last.id)?.getBoundingClientRect().top ?? Infinity) < window.innerHeight;
       const active = atBottom && lastInView ? last : current;
-      setActiveId((active ?? outline.sections[0]).id);
+      const activeSection = (active ?? outline.sections[0]).id;
+      setActiveId(activeSection);
+      if (mobile && lastMobileSection !== activeSection) {
+        lastMobileSection = activeSection;
+        const notes = main?.querySelector<HTMLDetailsElement>(`[data-project-notes="${activeSection}"]`);
+        if (notes) notes.open = true;
+      }
+      if (!mobile) lastMobileSection = undefined;
     }
 
     function scheduleUpdate() {
@@ -95,7 +104,8 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
         <p>{outline.title}</p>
       </div>
       <nav ref={navRef} aria-label="Project sections" className={styles.sections}>
-        {outline.sections.map(({ id, label, title, notes, links }) => {
+        {outline.sections.map(section => {
+          const { id, label, links } = section;
           const active = activeId === id;
           const detailsId = `project-sidebar-${id}`;
 
@@ -106,23 +116,35 @@ export function ProjectSidebar({ outline }: { outline: ProjectOutline }) {
                 {active && <Image src="/images/project-sidebar-dot.svg" width={11} height={11} alt="" />}
                 {label}
               </a>
-              <div className={styles.details} id={detailsId} hidden={!active}>
-                {title && <h2>{title}</h2>}
-                {notes?.map(note => <p key={note.text}>{note.label && <strong>{note.label}</strong>}{note.text}</p>)}
-                {links && (
-                  <ul>
-                    {links.map(link => <li key={link.id}><a href={`#${link.id}`} onClick={event => jump(event, link.id, id)}>{link.label}</a></li>)}
-                  </ul>
-                )}
+              <div className={styles.details} id={detailsId} data-expanded={active} inert={!active}>
+                <div className={styles.detailsClip}>
+                  <div className={styles.copy}>
+                    <ProjectSectionCopy section={section} />
+                    {links && (
+                      <ul>
+                        {links.map(link => (
+                          <li key={link.id}>
+                            <a href={`#${link.id}`} onClick={event => jump(event, link.id, id)}>{link.label}</a>
+                            {link.description && <p>{link.description}</p>}
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           );
         })}
+        <div className={styles.mobileLinks} data-visible={activeId === "solutions"}>
+          {outline.sections.find(section => section.id === "solutions")?.links?.map(link => (
+            <a key={link.id} href={`#${link.id}`} onClick={event => jump(event, link.id, "solutions")}>{link.label}</a>
+          ))}
+        </div>
       </nav>
       <div className={styles.actions}>
         <a href={`#${outline.action.id}`} className={styles.outlineButton}
           onClick={event => jump(event, outline.action.id, outline.action.sectionId)}>{outline.action.label}</a>
-        <Link href="/work" className={styles.back}>← All work</Link>
       </div>
     </>
   );
