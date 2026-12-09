@@ -301,3 +301,24 @@ html { scroll-behavior: auto; }
   .project-card h2 { font-size: clamp(32px,8.5vw,54px); }
 }
 @media(prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0s !important; } }
+
+[data-project="true"] .sidebar { overflow: hidden; }
+[data-project="true"] .sidebar-body { min-height: 0; }
+.project-film-page header > p { max-width: 44ch; margin-bottom: 42px; font-size: 20px; }
+
+@media (max-width: 700px) {
+  [data-project="true"] { --project-sidebar-height: min(41svh, 320px); }
+  [data-project="true"][data-open="false"] { --project-sidebar-height: 62px; }
+  [data-project="true"] .sidebar {
+    z-index: 1;
+    display: flex;
+    height: var(--project-sidebar-height);
+    flex: 0 0 auto;
+    padding: 0;
+    border-radius: 0 0 20px 20px;
+  }
+  [data-project="true"] .sidebar-heading { padding: 12px 20px 4px; }
+  [data-project="true"] .menu-toggle { top: 4px; }
+  [data-project="true"] .sidebar-body { margin: 0; padding-bottom: 7px; }
+  [data-project="true"] main article [id] { scroll-margin-top: var(--project-sidebar-height); }
+}

@@ -28,8 +28,7 @@
   letter-spacing: -0.045em;
 }
 
-.back,
-.contents a {
+.back {
   width: fit-content;
   text-decoration: none;
 }
@@ -40,21 +39,10 @@
   font-size: 15px;
 }
 
-.back:hover,
-.contents a:hover { text-decoration: underline; text-underline-offset: 4px; }
+.back:hover { text-decoration: underline; text-underline-offset: 4px; }
 
 .kicker,
 .caption { color: #606060; font-size: 14px; line-height: 1.4; }
-
-.contents {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 5px 24px;
-  padding-top: 6px;
-  border-top: 1px solid #dedede;
-}
-
-.contents a { padding: 8px 0; font-size: 14px; }
 
 .film,
 .artwork,
@@ -150,7 +138,6 @@
 
 @media (max-width: 700px) {
   .facts { margin-left: 0 !important; }
-  .contents { gap: 2px 18px; }
   .pair, .productPair, .labPair { grid-template-columns: 1fr; }
   .labPair > .artwork, .productPair > .artwork { max-width: min(100%, 420px); }
 }

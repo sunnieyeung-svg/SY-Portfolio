@@ -9,14 +9,6 @@ export const metadata: Metadata = {
 };
 
 const assets = "/images/lush";
-const sections = [
-  ["overview", "Overview"],
-  ["research", "Research & Direction"],
-  ["solutions", "Solutions"],
-  ["design-system", "Design System"],
-  ["takeaways", "Takeaways"],
-] as const;
-
 function ProjectFilm({ file, label, poster }: { file: string; label: string; poster?: string }) {
   return (
     <video
@@ -46,12 +38,8 @@ export default function LushCaseStudy() {
   return (
     <article className={styles.study}>
       <header id="overview" className={styles.header}>
-        <Link className={styles.back} href="/work">← All work</Link>
         <p className={styles.kicker}>Case study</p>
         <h1>Lush website redesign</h1>
-        <nav aria-label="Lush case study sections" className={styles.contents}>
-          {sections.map(([id, label]) => <a key={id} href={`#${id}`}>{label}</a>)}
-        </nav>
       </header>
 
       <ProjectFilm file="overview" label="Lush website redesign overview" />
@@ -78,12 +66,12 @@ export default function LushCaseStudy() {
 
       <section id="solutions" className={styles.section}>
         <h2>Solutions</h2>
-        <div className={styles.description}>
+        <div id="homepage" className={styles.description}>
           <h3>Homepage</h3>
           <p>The redesigned homepage balances direct shopping with brand discovery, helping users explore through categories, benefits, products, and interactive experiences.</p>
         </div>
         <ProjectFilm file="homepage" label="Homepage and shopping navigation walkthrough" />
-        <div className={styles.description}>
+        <div id="mega-menu" className={styles.description}>
           <h3>Mega Menu</h3>
           <p>A clearer mega menu organizes Lush’s large catalog into easier shopping paths while bringing product imagery into navigation.</p>
         </div>
@@ -99,7 +87,7 @@ export default function LushCaseStudy() {
           <ProjectFilm file="product-cards" label="Lush product card interaction and ingredient details" />
           <Artwork file="product-cards.png" alt="Blue and green bath product card studies" width={1200} height={1200} />
         </div>
-        <div className={styles.description}>
+        <div id="bath-bomb-lab" className={styles.description}>
           <h3>Bath Bomb Lab</h3>
           <p>Bath Bomb Lab turns product customization into an interactive experience inspired by the experimentation of a Lush store.</p>
         </div>
