@@ -1,12 +1,24 @@
 "use client";
 
 import Image from "next/image";
-import { FormEvent, useRef, useState } from "react";
+import Link from "next/link";
+import { FormEvent, useEffect, useRef, useState } from "react";
+import styles from "./bunbun.module.css";
+
+const destinations = [
+  { href: "/", label: "Home" },
+  { href: "/work", label: "Selected work" },
+  { href: "/work/lush", label: "LUSH case study" },
+  { href: "/work/artechouse", label: "ARTECHOUSE film" },
+  { href: "/work/catnap", label: "CATNAP film" },
+  { href: "/work/tonys-chocolonely", label: "Tony’s campaign film" },
+  { href: "/about", label: "About Sunnie" },
+];
 
 type ChatMessage = {
-  id: string;
   role: "you" | "Bunbun";
   text: string;
+  pages?: typeof destinations;
 };
 
 export function BunbunPrompt() {
@@ -15,6 +27,12 @@ export function BunbunPrompt() {
   const [isSending, setIsSending] = useState(false);
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const conversationRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const conversation = conversationRef.current;
+    if (conversation) conversation.scrollTop = conversation.scrollHeight;
+  }, [messages]);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -25,11 +43,12 @@ export function BunbunPrompt() {
 
     setMessages((current) => [
       ...current,
-      { id: crypto.randomUUID(), role: "you", text: submittedQuestion },
+      { role: "you", text: submittedQuestion },
     ]);
     setQuestion("");
     setError("");
     setIsSending(true);
+    inputRef.current?.focus();
 
     try {
       const response = await fetch("/api/chat", {
@@ -39,7 +58,7 @@ export function BunbunPrompt() {
           question: submittedQuestion,
           history: messages.slice(-8).map(({ role, text }) => ({
             role: role === "you" ? "user" : "assistant",
-            content: text,
+            content: text.slice(0, 600),
           })),
         }),
       });
@@ -62,9 +81,13 @@ export function BunbunPrompt() {
       }
 
       const answer = result.answer;
+      const requestedPages = "pages" in result ? result.pages : [];
+      const pages = destinations.filter(
+        ({ href }) => Array.isArray(requestedPages) && requestedPages.includes(href),
+      );
       setMessages((current) => [
         ...current,
-        { id: crypto.randomUUID(), role: "Bunbun", text: answer },
+        { role: "Bunbun", text: answer, pages },
       ]);
     } catch (requestError) {
       setError(
@@ -74,7 +97,6 @@ export function BunbunPrompt() {
       );
     } finally {
       setIsSending(false);
-      inputRef.current?.focus();
     }
   }
 
@@ -117,7 +139,7 @@ export function BunbunPrompt() {
           placeholder="ask bunbun!"
           autoComplete="off"
           maxLength={600}
-          disabled={isSending}
+          readOnly={isSending}
         />
         <button
           type="submit"
@@ -137,18 +159,26 @@ export function BunbunPrompt() {
 
       {messages.length > 0 && (
         <div
+          ref={conversationRef}
           className="bunbun-conversation"
           role="log"
           aria-label="Bunbun conversation"
           aria-live="polite"
           aria-busy={isSending}
         >
-          {messages.map((message) => (
+          {messages.map((message, index) => (
             <p
               className={`chat-message chat-${message.role.toLowerCase()}`}
-              key={message.id}
+              key={index}
             >
               <strong>{message.role}:</strong> {message.text}
+              {message.pages && message.pages.length > 0 && (
+                <span className={styles.links}>
+                  {message.pages.map(({ href, label }) => (
+                    <Link key={href} href={href}>{label}</Link>
+                  ))}
+                </span>
+              )}
             </p>
           ))}
         </div>

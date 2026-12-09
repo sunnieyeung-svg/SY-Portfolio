@@ -1,0 +1,156 @@
+.study {
+  --space: clamp(25px, 3.5vw, 50px);
+  width: min(100%, 1250px);
+  margin: 0 auto;
+  padding: clamp(18px, 2vw, 30px);
+  color: #1d1d1d;
+}
+
+.study :is(h1, h2, h3, p, dl, dd) { margin: 0; }
+
+.header,
+.section {
+  display: grid;
+  gap: var(--space);
+}
+
+.header {
+  gap: 14px;
+  margin-bottom: var(--space);
+}
+
+.header h1,
+.section h2,
+.description h2 {
+  font-size: clamp(32px, 3.7vw, 52px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
+
+.back,
+.contents a {
+  width: fit-content;
+  text-decoration: none;
+}
+
+.back {
+  display: inline-block;
+  margin-bottom: 12px;
+  font-size: 15px;
+}
+
+.back:hover,
+.contents a:hover { text-decoration: underline; text-underline-offset: 4px; }
+
+.kicker,
+.caption { color: #606060; font-size: 14px; line-height: 1.4; }
+
+.contents {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px 24px;
+  padding-top: 6px;
+  border-top: 1px solid #dedede;
+}
+
+.contents a { padding: 8px 0; font-size: 14px; }
+
+.film,
+.artwork,
+.artwork img,
+.graphics {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.artwork { min-width: 0; }
+
+.film,
+.pair img,
+.productPair img,
+.labPair img {
+  border-radius: 10px;
+}
+
+.film { background-color: #111; }
+.study > .film { border-radius: clamp(12px, 2vw, 30px); }
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  max-width: 560px;
+  margin: var(--space) 0 var(--space) auto !important;
+}
+
+.facts dt {
+  margin-bottom: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.facts dd { font-size: 13px; line-height: 1.5; }
+
+.section {
+  margin: calc(var(--space) * 1.4) 0;
+  scroll-margin-top: 24px;
+}
+
+.header,
+.labPair { scroll-margin-top: 24px; }
+
+.section header .caption,
+.labPair .caption,
+.description p + p { margin-top: 12px; }
+
+.description {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  gap: var(--space);
+  align-items: start;
+}
+
+.description :is(h2, h3) {
+  font-size: clamp(23px, 2.3vw, 32px);
+  font-weight: 500;
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+
+.description p,
+.bodyCopy {
+  color: #505050;
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bodyCopy { max-width: 65ch; }
+
+.pair,
+.productPair,
+.labPair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(12px, 1.5vw, 24px);
+}
+
+.productPair { grid-template-columns: minmax(0, 16fr) minmax(0, 9fr); }
+.labPair { grid-template-columns: minmax(0, 42fr) minmax(0, 58fr); align-items: end; }
+.labPair .caption { margin: 0 0 12px; }
+.graphics { max-width: 1030px; margin: 0 auto; }
+
+@media (max-width: 950px) {
+  .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .description { grid-template-columns: 1fr; gap: 12px; }
+}
+
+@media (max-width: 700px) {
+  .facts { margin-left: 0 !important; }
+  .contents { gap: 2px 18px; }
+  .pair, .productPair, .labPair { grid-template-columns: 1fr; }
+  .labPair > .artwork, .productPair > .artwork { max-width: min(100%, 420px); }
+}
